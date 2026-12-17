@@ -65,7 +65,10 @@ object HealthConnectManager {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return HealthConnectAvailability.UNAVAILABLE
         }
-        return when (HealthConnectClient.getSdkStatus(context)) {
+        val status = runCatching {
+            HealthConnectClient.getSdkStatus(context)
+        }.getOrDefault(HealthConnectClient.SDK_UNAVAILABLE)
+        return when (status) {
             HealthConnectClient.SDK_AVAILABLE -> HealthConnectAvailability.AVAILABLE
             HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED ->
                 HealthConnectAvailability.PROVIDER_UPDATE_REQUIRED
