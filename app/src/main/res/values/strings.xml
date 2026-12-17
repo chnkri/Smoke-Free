@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Smoke Free</string>
+    <string name="widget_title">Smoke Free</string>
+    <string name="widget_full_label">Smoke Free • Tracker &amp; Milestone</string>
+    <string name="widget_compact_label">Smoke Free • Compact Counter</string>
+    <string name="widget_recovery_label">Smoke Free • Recovery &amp; Savings</string>
+    <string name="widget_description">Resizable home screen widget to log daily cigarettes and track your current recovery milestone underway.</string>
+    <string name="widget_compact_description">Compact resizable quick-counter with one-tap +1 and -1 buttons and smoke-free time.</string>
+    <string name="widget_recovery_description">Resizable recovery dashboard displaying your smoke-free clock, rupees saved, active milestone, and +1 logger.</string>
+    <string name="widget_today_unit">today</string>
+    <string name="widget_status_smoke_free">Smoke-free today</string>
+    <string name="widget_status_within_target">%1$d of %2$d daily target</string>
+    <string name="widget_status_logged">%1$d logged (baseline %2$d/day)</string>
+    <string name="widget_milestone_label">MILESTONE UNDERWAY</string>
+    <string name="widget_milestone_all_done">All 12 recovery milestones unlocked!</string>
+    <string name="widget_cd_increment">Log one cigarette</string>
+    <string name="widget_cd_decrement">Decrease today cigarette count</string>
+
+    <string name="nav_today">Today</string>
+    <string name="nav_recovery">Recovery</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_motivation">Motivate</string>
+    <string name="nav_toolkit">Toolkit</string>
+
+    <string name="auth_headline">Breathe clearer, one day at a time.</string>
+    <string name="auth_subtitle">Track daily cigarettes from your home screen, follow live biological recovery milestones, and stay motivated every day.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_sync_note">Your quit plan and daily logs stay safely synced across devices.</string>
+    <string name="auth_feature_tracker">Daily Counter &amp; 3 Resizable Widgets</string>
+    <string name="auth_feature_recovery">Live Biological Recovery Timeline</string>
+    <string name="auth_feature_toolkit">Motivation Hub &amp; Cravings Toolkit</string>
+</resources>

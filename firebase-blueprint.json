@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "QuitProfile": {
+      "title": "Quit Profile",
+      "description": "User quit-smoking settings, baseline smoking habits, recovery clock timestamps, and toolkit progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching document ID."
+        },
+        "quitStartEpochMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the user began their quit journey."
+        },
+        "lastSmokeEpochMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the user's most recent cigarette for recovery milestone calculations."
+        },
+        "baselineCigsPerDay": {
+          "type": "integer",
+          "description": "Average cigarettes smoked per day before starting ClearAir (1-100)."
+        },
+        "dailyTargetCigs": {
+          "type": "integer",
+          "description": "Target maximum cigarettes per day (0 for smoke-free, up to 100 for tapering)."
+        },
+        "cigarettesPerPack": {
+          "type": "integer",
+          "description": "Number of cigarettes per pack (1-50)."
+        },
+        "packPriceCents": {
+          "type": "integer",
+          "description": "Cost per pack in minor currency units/cents (0-100000)."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Currency symbol displayed for money saved (1-5 chars)."
+        },
+        "cravingsDefeated": {
+          "type": "integer",
+          "description": "Total number of cravings overcome using the emergency toolkit."
+        },
+        "bestMiniGameScore": {
+          "type": "integer",
+          "description": "Highest score achieved in the Clear the Mist distraction mini-game."
+        },
+        "motivationReason": {
+          "type": "string",
+          "description": "Optional personal motivation statement (up to 200 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each write."
+        }
+      },
+      "required": [
+        "userId",
+        "quitStartEpochMs",
+        "lastSmokeEpochMs",
+        "baselineCigsPerDay",
+        "dailyTargetCigs",
+        "cigarettesPerPack",
+        "packPriceCents",
+        "currencySymbol",
+        "cravingsDefeated",
+        "bestMiniGameScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "Daily Cigarette Log",
+      "description": "Single calendar day cigarette count and optional trigger/note keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date key in YYYY-MM-DD format matching document ID."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total cigarettes logged on this day (0-200)."
+        },
+        "lastTrigger": {
+          "type": "string",
+          "description": "Optional most recent smoking trigger tag (up to 40 chars)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional daily reflection note (up to 280 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each write."
+        }
+      },
+      "required": [
+        "dateKey",
+        "count",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CravingWin": {
+      "title": "Craving Victory Record",
+      "description": "Append-only record of a craving successfully overcome via the Cravings Emergency Toolkit.",
+      "type": "object",
+      "properties": {
+        "toolUsed": {
+          "type": "string",
+          "enum": ["BREATHING", "MINI_GAME", "MOTIVATION", "QUICK_WIN"],
+          "description": "Toolkit activity used to ride out the urge."
+        },
+        "trigger": {
+          "type": "string",
+          "description": "Craving context or trigger label (1-40 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": [
+        "toolUsed",
+        "trigger",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/QuitProfile" },
+      "description": "Per-user quit smoking profile, recovery timestamps, and toolkit stats."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Per-user daily cigarette counts keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/cravingWins/{winId}": {
+      "schema": { "$ref": "#/entities/CravingWin" },
+      "description": "Per-user log of defeated cravings from the emergency toolkit."
+    }
+  }
+}
